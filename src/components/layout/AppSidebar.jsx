@@ -1,10 +1,10 @@
 import { NavLink } from "react-router-dom";
 
-export default function AppSidebar({ menu = [], title = "POS SaaS" }) {
+export default function AppSidebar({ menu = [], title = "Shanum" }) {
   return (
     <aside className="app-sidebar">
       <div className="app-sidebar-brand">
-        <div className="brand-logo">P</div>
+        <div className="brand-logo">OI</div>
         <div>
           <h2>{title}</h2>
           <p>Sistem POS Modern</p>
