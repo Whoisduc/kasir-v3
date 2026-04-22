@@ -2,7 +2,13 @@ import Button from "../ui/Button";
 import useAuth from "../../hooks/useAuth";
 import useToast from "../../hooks/useToast";
 
-export default function AppTopbar({ title, namaUser, role, actions }) {
+export default function AppTopbar({
+  title,
+  namaUser,
+  role,
+  actions,
+  onToggleSidebar,
+}) {
   const { logout } = useAuth();
   const { tampilkanToast } = useToast();
 
@@ -18,11 +24,21 @@ export default function AppTopbar({ title, namaUser, role, actions }) {
 
   return (
     <header className="app-topbar">
-      <div>
-        <h1>{title}</h1>
-        <p className="app-topbar-subtitle">
-          {role ? `Masuk sebagai ${role}` : "Dashboard sistem"}
-        </p>
+      <div className="app-topbar-left">
+        <button
+          className="sidebar-toggle"
+          onClick={onToggleSidebar}
+          type="button"
+        >
+          ☰
+        </button>
+
+        <div>
+          <h1>{title}</h1>
+          <p className="app-topbar-subtitle">
+            {role ? `Overthinking sebagai ${role}` : "Dashboard sistem"}
+          </p>
+        </div>
       </div>
 
       <div className="app-topbar-right">
