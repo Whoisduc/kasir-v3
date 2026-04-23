@@ -12,6 +12,7 @@ import {
   updateDoc,
   where,
   limit,
+  runTransaction,
 } from "firebase/firestore";
 import { db } from "./config";
 
@@ -338,4 +339,142 @@ export async function rejectClosingRequest(requestId, owner, note = "") {
     },
     { merge: true }
   );
+}
+
+/* =========================
+   CASHIER / TRANSACTIONS
+========================= */
+
+export async function ambilProdukAktifUntukKasir() {
+  const q = query(
+    collection(db, "products"),
+    where("isActive", "==", true),
+    orderBy("createdAt", "desc")
+  );
+
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((item) => ({
+    id: item.id,
+    ...item.data(),
+  }));
+}
+
+export async function checkoutTransaksi({
+  items,
+  paymentMethod,
+  cashierId,
+  cashierName,
+}) {
+  if (!items?.length) {
+    throw new Error("Keranjang kosong");
+  }
+
+  const transaksiRef = doc(collection(db, "transactions"));
+  const shiftRef = doc(db, "app_settings", "shift");
+
+  await runTransaction(db, async (transaction) => {
+    // =========================
+    // 1) READ SEMUA DULU
+    // =========================
+    const shiftSnap = await transaction.get(shiftRef);
+
+    if (!shiftSnap.exists()) {
+      throw new Error("Shift belum dimulai");
+    }
+
+    const shiftData = shiftSnap.data();
+
+    if (shiftData.status !== "OPEN") {
+      throw new Error("Shift tidak OPEN");
+    }
+
+    // Ambil semua dokumen produk dulu, TANPA write
+    const productEntries = [];
+    for (const item of items) {
+      const productRef = doc(db, "products", item.productId);
+      const productSnap = await transaction.get(productRef);
+
+      productEntries.push({
+        cartItem: item,
+        productRef,
+        productSnap,
+      });
+    }
+
+    // =========================
+    // 2) VALIDASI + HITUNG
+    // =========================
+    let total = 0;
+    let totalItems = 0;
+    const finalItems = [];
+    const updates = [];
+
+    for (const entry of productEntries) {
+      const { cartItem, productRef, productSnap } = entry;
+
+      if (!productSnap.exists()) {
+        throw new Error(`Produk ${cartItem.name} tidak ditemukan`);
+      }
+
+      const productData = productSnap.data();
+      const stokSaatIni = Number(productData.stock || 0);
+      const qty = Number(cartItem.qty || 0);
+
+      if (!productData.isActive) {
+        throw new Error(`Produk ${productData.name} sedang nonaktif`);
+      }
+
+      if (qty <= 0) {
+        throw new Error(`Qty produk ${productData.name} tidak valid`);
+      }
+
+      if (stokSaatIni < qty) {
+        throw new Error(`Stok ${productData.name} tidak cukup`);
+      }
+
+      const harga = Number(productData.price || 0);
+      const subtotal = harga * qty;
+
+      total += subtotal;
+      totalItems += qty;
+
+      finalItems.push({
+        productId: cartItem.productId,
+        name: productData.name,
+        price: harga,
+        qty,
+        subtotal,
+        icon: productData.icon || "📦",
+        category: productData.category || "",
+      });
+
+      updates.push({
+        ref: productRef,
+        newStock: stokSaatIni - qty,
+      });
+    }
+
+    // =========================
+    // 3) WRITE SETELAH SEMUA READ SELESAI
+    // =========================
+    for (const item of updates) {
+      transaction.update(item.ref, {
+        stock: item.newStock,
+        updatedAt: serverTimestamp(),
+      });
+    }
+
+    transaction.set(transaksiRef, {
+      items: finalItems,
+      total,
+      totalItems,
+      paymentMethod,
+      cashierId,
+      cashierName,
+      createdAt: serverTimestamp(),
+    });
+  });
+
+  return transaksiRef.id;
 }

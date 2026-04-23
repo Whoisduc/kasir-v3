@@ -235,14 +235,6 @@ svg {
   min-height: 100vh;
 }
 
-.app-main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  width: 100%;
-}
-
-/* ===== Sidebar ===== */
 .app-sidebar {
   background: var(--sidebar);
   color: var(--sidebar-text);
@@ -250,6 +242,27 @@ svg {
   border-right: 1px solid rgba(255, 255, 255, 0.05);
   transition: transform 0.25s ease;
   z-index: 40;
+
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app-content {
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
 }
 
 .app-sidebar-brand {
@@ -272,10 +285,12 @@ svg {
 }
 
 .sidebar-link {
+  display: block;
   padding: 12px 14px;
   border-radius: 14px;
   color: var(--sidebar-text);
   transition: 0.2s ease;
+  min-height: 44px;
 }
 
 .sidebar-link:hover,
@@ -696,7 +711,8 @@ svg {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease;
-    z-index: 35;
+    z-index: 99;
+    touch-action: none;
   }
 
   .sidebar-overlay.show {
@@ -709,10 +725,16 @@ svg {
     top: 0;
     left: 0;
     width: min(82vw, 280px);
-    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
     transform: translateX(-100%);
     box-shadow: 0 20px 40px rgba(15, 23, 42, 0.28);
     overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    will-change: transform;
+    z-index: 100;
   }
 
   .app-sidebar.open {
@@ -1545,5 +1567,1310 @@ svg {
 
   .kartu-info-shift-title {
     font-size: 22px;
+  }
+}
+
+.kasir-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.kasir-produk-section,
+.kasir-keranjang-section {
+  min-width: 0;
+}
+
+.kasir-produk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kasir-produk-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.kasir-produk-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  font-size: 24px;
+}
+
+.kasir-produk-content h4 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.kasir-produk-content p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.kasir-produk-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.kasir-produk-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.kasir-produk-footer strong {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.keranjang-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+  position: sticky;
+  top: 92px;
+}
+
+.keranjang-header h3 {
+  margin: 0;
+}
+
+.keranjang-header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.keranjang-kosong {
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.keranjang-list {
+  display: grid;
+  gap: 12px;
+}
+
+.keranjang-item {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.keranjang-item-main {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.keranjang-item-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.keranjang-item-main p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.keranjang-item-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.qty-control button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.qty-control span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.btn-hapus-item {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.keranjang-payment {
+  display: grid;
+  gap: 8px;
+}
+
+.payment-method-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.payment-method-btn {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.payment-method-btn.active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.keranjang-summary {
+  display: grid;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.ringkasan-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.ringkasan-row.total {
+  color: var(--text);
+  font-size: 18px;
+}
+
+@media (max-width: 1200px) {
+  .kasir-produk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kasir-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+@media (max-width: 900px) {
+  .kasir-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .keranjang-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .kasir-produk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kasir-produk-footer,
+  .keranjang-item-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .kasir-produk-footer .btn {
+    width: 100%;
+  }
+
+  .payment-method-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   MOBILE COMPACT UI PATCH
+   taruh paling bawah
+========================================= */
+
+.app-topbar-heading {
+  min-width: 0;
+}
+
+.app-topbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.app-topbar-user-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kasir-produk-card {
+  border-radius: 16px;
+}
+
+.kasir-produk-content h4 {
+  word-break: break-word;
+}
+
+.kasir-produk-meta span {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .app-topbar {
+    padding: 10px 12px;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .app-topbar-left {
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .app-topbar-heading h1 {
+    font-size: 18px;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .app-topbar-subtitle {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .sidebar-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  .app-topbar-right {
+    width: 100%;
+    display: grid;
+    gap: 8px;
+  }
+
+  .app-topbar-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .app-topbar-actions .btn,
+  .topbar-actions .btn {
+    min-height: 38px;
+    height: 38px;
+    border-radius: 12px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+
+  .app-topbar-user-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .app-user-chip {
+    min-height: 38px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .app-topbar-user-row .btn {
+    min-height: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .app-content {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .grid-stat {
+    gap: 10px;
+  }
+
+  .kartu-stat {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .kartu-stat-judul {
+    font-size: 12px;
+  }
+
+  .kartu-stat-nilai {
+    margin-top: 6px;
+    font-size: 18px;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .panel-header {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .panel-header h3,
+  .panel h3 {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .panel p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .kasir-layout {
+    gap: 12px;
+  }
+
+  .kasir-produk-grid {
+    gap: 10px;
+  }
+
+  .kasir-produk-card {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .kasir-produk-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    font-size: 20px;
+  }
+
+  .kasir-produk-content h4 {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .kasir-produk-content p {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .kasir-produk-meta {
+    margin-top: 8px;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .kasir-produk-footer {
+    margin-top: 8px;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .kasir-produk-footer strong {
+    font-size: 14px;
+  }
+
+  .kasir-produk-footer .btn {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .keranjang-panel {
+    padding: 14px;
+    border-radius: 16px;
+    gap: 14px;
+  }
+
+  .keranjang-header h3 {
+    font-size: 16px;
+  }
+
+  .keranjang-header p {
+    font-size: 12px;
+  }
+
+  .keranjang-item {
+    padding: 12px;
+    border-radius: 14px;
+    gap: 10px;
+  }
+
+  .keranjang-item-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  .keranjang-item-main p {
+    font-size: 12px;
+  }
+
+  .qty-control {
+    padding: 3px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+
+  .qty-control button {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    font-size: 16px;
+  }
+
+  .payment-method-btn {
+    min-height: 38px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .ringkasan-row {
+    font-size: 13px;
+  }
+
+  .ringkasan-row.total {
+    font-size: 16px;
+  }
+
+  .produk-card {
+    border-radius: 16px;
+  }
+
+  .produk-card-header {
+    padding: 10px 10px 0;
+  }
+
+  .produk-card-body {
+    padding: 0 12px 12px;
+  }
+
+  .produk-card-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    font-size: 22px;
+  }
+
+  .produk-card-nama {
+    font-size: 15px;
+  }
+
+  .produk-card-desc {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .produk-card-meta {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .produk-meta-item {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .produk-meta-item span {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .produk-meta-item strong {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .menu-aksi-trigger {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+
+  .modal-panel {
+    border-radius: 16px;
+  }
+
+  .modal-header {
+    padding: 14px 16px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .input-control {
+    height: 42px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  .textarea-control {
+    min-height: 86px;
+    padding: 10px 12px;
+  }
+
+  .modal-footer,
+  .modal-footer-shell {
+    gap: 8px;
+  }
+
+  .modal-footer .btn,
+  .modal-footer-shell .btn {
+    min-height: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .toast {
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .toast-message {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-topbar {
+    padding: 10px;
+  }
+
+  .app-content {
+    padding: 10px;
+  }
+
+  .app-topbar-heading h1 {
+    font-size: 17px;
+  }
+
+  .app-topbar-user-row {
+    grid-template-columns: 1fr;
+  }
+
+  .app-user-chip,
+  .app-topbar-user-row .btn {
+    width: 100%;
+  }
+
+  .kartu-stat {
+    padding: 12px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .kasir-produk-card,
+  .produk-card,
+  .keranjang-panel {
+    border-radius: 14px;
+  }
+
+  .kasir-produk-content h4,
+  .produk-card-nama {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   DASHBOARD KASIR MOBILE SIMPLE
+   taruh paling bawah
+========================================= */
+
+.panel-header-simple {
+  margin-bottom: 12px;
+}
+
+.kasir-mobile-shift-card {
+  display: none;
+}
+
+.kasir-stat-grid .kartu-stat {
+  min-height: 0;
+}
+
+@media (max-width: 640px) {
+  .kasir-mobile-shift-card {
+    display: grid;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 12px;
+  }
+
+  .kasir-mobile-shift-label {
+    margin: 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .kasir-mobile-shift-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .kasir-mobile-shift-row strong {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .kasir-mobile-shift-hint {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .kasir-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .kasir-stat-grid .kartu-stat {
+    padding: 10px 12px;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .kasir-stat-grid .kartu-stat-judul {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .kasir-stat-grid .kartu-stat-nilai {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .kasir-stat-grid .kartu-stat-keterangan {
+    display: none;
+  }
+
+  .kasir-layout {
+    gap: 10px;
+  }
+
+  .kasir-produk-section .panel,
+  .kasir-keranjang-section .keranjang-panel {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .kasir-produk-section .panel-header h3 {
+    font-size: 15px;
+  }
+
+  .kasir-produk-section .panel-header p {
+    font-size: 12px;
+    margin-top: 3px;
+  }
+
+  .compact-mobile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .compact-mobile-grid .kasir-produk-card {
+    padding: 10px;
+    border-radius: 12px;
+    gap: 8px;
+    box-shadow: none;
+  }
+
+  .compact-mobile-grid .kasir-produk-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  .compact-mobile-grid .kasir-produk-content h4 {
+    font-size: 13px;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .compact-mobile-grid .kasir-produk-content p {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .compact-mobile-grid .kasir-produk-meta {
+    margin-top: 6px;
+    gap: 4px;
+    font-size: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .compact-mobile-grid .kasir-produk-footer {
+    margin-top: 6px;
+    gap: 6px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .compact-mobile-grid .kasir-produk-footer strong {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .compact-mobile-grid .kasir-produk-footer .btn {
+    width: 100%;
+    min-height: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 11px;
+    padding: 0 10px;
+  }
+
+  .keranjang-panel {
+    gap: 12px;
+  }
+
+  .keranjang-header h3 {
+    font-size: 15px;
+  }
+
+  .keranjang-header p {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+
+  .keranjang-item {
+    padding: 10px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+
+  .keranjang-item-main {
+    gap: 8px;
+  }
+
+  .keranjang-item-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 14px;
+  }
+
+  .keranjang-item-main strong {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .keranjang-item-main p {
+    margin-top: 2px;
+    font-size: 11px;
+  }
+
+  .qty-control {
+    gap: 4px;
+    padding: 2px;
+    border-radius: 9px;
+  }
+
+  .qty-control button {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .qty-control span {
+    min-width: 20px;
+    font-size: 12px;
+  }
+
+  .btn-hapus-item {
+    font-size: 11px;
+  }
+
+  .payment-method-group {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .payment-method-btn {
+    min-height: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .ringkasan-row {
+    font-size: 12px;
+  }
+
+  .ringkasan-row.total {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .compact-mobile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .compact-mobile-grid .kasir-produk-card {
+    padding: 9px;
+  }
+
+  .compact-mobile-grid .kasir-produk-content h4 {
+    font-size: 12px;
+  }
+
+  .compact-mobile-grid .kasir-produk-footer strong {
+    font-size: 11px;
+  }
+
+  .kasir-stat-grid .kartu-stat-nilai {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   KERANJANG MOBILE COMPACT PATCH
+   taruh paling bawah
+========================================= */
+
+@media (max-width: 640px) {
+  .kasir-keranjang-section {
+    min-width: 0;
+  }
+
+  .keranjang-panel {
+    padding: 10px;
+    gap: 10px;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .keranjang-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .keranjang-header h3 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .keranjang-header p {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .keranjang-kosong {
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+
+  .keranjang-list {
+    gap: 8px;
+  }
+
+  .keranjang-item {
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+
+  .keranjang-item-main {
+    gap: 8px;
+    align-items: center;
+  }
+
+  .keranjang-item-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .keranjang-item-main strong {
+    font-size: 12px;
+    line-height: 1.25;
+    display: block;
+  }
+
+  .keranjang-item-main p {
+    margin: 2px 0 0;
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .keranjang-item-actions {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qty-control {
+    padding: 2px;
+    gap: 3px;
+    border-radius: 8px;
+  }
+
+  .qty-control button {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .qty-control span {
+    min-width: 16px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .keranjang-item-actions > strong {
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: center;
+    word-break: break-word;
+  }
+
+  .btn-hapus-item {
+    font-size: 10px;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  .keranjang-payment {
+    gap: 6px;
+  }
+
+  .keranjang-payment .input-label {
+    font-size: 12px;
+  }
+
+  .payment-method-group {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .payment-method-btn {
+    min-height: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 11px;
+    padding: 0 8px;
+  }
+
+  .keranjang-summary {
+    gap: 6px;
+    padding-top: 8px;
+  }
+
+  .ringkasan-row {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .ringkasan-row.total {
+    font-size: 13px;
+  }
+
+  .keranjang-panel > .btn.w-full,
+  .keranjang-panel > .btn {
+    min-height: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .keranjang-panel {
+    padding: 9px;
+    gap: 9px;
+  }
+
+  .keranjang-item {
+    padding: 8px;
+  }
+
+  .keranjang-item-actions {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    gap: 6px;
+  }
+
+  .qty-control {
+    justify-content: center;
+    width: fit-content;
+  }
+
+  .keranjang-item-actions > strong {
+    text-align: left;
+  }
+
+  .btn-hapus-item {
+    text-align: left;
+  }
+
+  .payment-method-btn {
+    font-size: 10px;
+  }
+
+  .keranjang-panel > .btn.w-full,
+  .keranjang-panel > .btn {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   KERANJANG HORIZONTAL FIX
+========================================= */
+
+@media (max-width: 640px) {
+  .keranjang-item {
+    display: grid;
+    gap: 6px;
+  }
+
+  .keranjang-item-main {
+    align-items: center;
+  }
+
+  .keranjang-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .keranjang-subtotal {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .qty-control button {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  .qty-control span {
+    font-size: 11px;
+    min-width: 16px;
+    text-align: center;
+  }
+
+  .btn-hapus-item {
+    font-size: 12px;
+    color: #dc2626;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+}
+
+/* =========================================
+   SIDEBAR FOOTER ACTIONS
+========================================= */
+
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar-nav {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  align-content: start;
+  grid-auto-rows: max-content;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.sidebar-user-chip {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  word-break: break-word;
+}
+
+.sidebar-extra-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.sidebar-footer .btn {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .sidebar-footer {
+    padding-top: 14px;
+    gap: 8px;
+  }
+
+  .sidebar-user-chip {
+    font-size: 12px;
+    padding: 9px 12px;
+    border-radius: 12px;
+  }
+}
+
+/* =========================================
+   FIX SIDEBAR MOBILE AGAR BENAR-BENAR STABIL
+========================================= */
+
+@media (max-width: 860px) {
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 99;
+    touch-action: none;
+  }
+
+  .sidebar-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(82vw, 280px);
+    height: 100dvh;
+    max-height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 100;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    will-change: transform;
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
   }
 }

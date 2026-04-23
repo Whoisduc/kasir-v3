@@ -8,7 +8,7 @@ export default function AppLayout({
   namaUser,
   role,
   children,
-  actions,
+  sidebarActions,
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -31,20 +31,30 @@ export default function AppLayout({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    if (window.innerWidth <= 860) {
+      document.body.style.overflow = sidebarOpen ? "hidden" : "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [sidebarOpen]);
+
   return (
     <div className="app-shell">
       <AppSidebar
         menu={menu}
         isOpen={sidebarOpen}
         onClose={handleCloseSidebar}
+        namaUser={namaUser}
+        extraActions={sidebarActions}
       />
 
       <div className="app-main">
         <AppTopbar
           title={title}
-          namaUser={namaUser}
           role={role}
-          actions={actions}
           onToggleSidebar={handleToggleSidebar}
         />
         <main className="app-content">{children}</main>

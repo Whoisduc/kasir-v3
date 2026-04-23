@@ -260,23 +260,23 @@ export default function HalamanProduk() {
 
   return (
     <AppLayout
-      menu={menuOwner}
-      title="Kelola Produk"
-      namaUser={profil?.name || profil?.email}
-      role="Owner"
-      actions={
-        <div className="topbar-actions">
-          <Button
-            variant="secondary"
-            onClick={handleSeedProduk}
-            disabled={submitting}
-          >
-            Seed Produk
-          </Button>
-          <Button onClick={handleOpenTambah}>Tambah Produk</Button>
-        </div>
-      }
-    >
+        menu={menuOwner}
+        title="Manajemen Produk"
+        namaUser={profil?.name || profil?.email}
+        role="Owner"
+        sidebarActions={
+          <div className="topbar-actions">
+            <Button
+              variant="secondary"
+              onClick={handleSeedProduk}
+              disabled={submitting}
+            >
+              Seed Produk
+            </Button>
+            <Button onClick={handleOpenTambah}>Tambah Produk</Button>
+          </div>
+        }
+      >
       <div className="grid-stat">
         <KartuStat judul="Total Produk" nilai={ringkasan.totalProduk} />
         <KartuStat judul="Produk Aktif" nilai={ringkasan.totalAktif} />
