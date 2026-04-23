@@ -36,7 +36,7 @@ export default function AppTopbar({
         <div>
           <h1>{title}</h1>
           <p className="app-topbar-subtitle">
-            {role ? `Overthinking sebagai ${role}` : "Dashboard sistem"}
+            {role ? `Masuk sebagai ${role}` : "Dashboard sistem"}
           </p>
         </div>
       </div>

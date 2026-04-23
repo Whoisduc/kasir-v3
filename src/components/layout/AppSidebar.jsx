@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 export default function AppSidebar({
   menu = [],
-  title = "OVT COY",
+  title = "Sistem Kasir",
   isOpen = false,
   onClose,
 }) {
@@ -15,10 +15,10 @@ export default function AppSidebar({
 
       <aside className={`app-sidebar ${isOpen ? "open" : ""}`}>
         <div className="app-sidebar-brand">
-          <div className="brand-logo">OVT</div>
+          <div className="brand-logo">P</div>
           <div>
             <h2>{title}</h2>
-            <p>Project Overthinking</p>
+            <p>Sistem Kasir</p>
           </div>
 
           <button className="sidebar-close" onClick={onClose} type="button">

@@ -10,8 +10,14 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
+  limit,
 } from "firebase/firestore";
 import { db } from "./config";
+
+/* =========================
+   USER
+========================= */
 
 export async function ambilUserByUid(uid) {
   const userRef = doc(db, "users", uid);
@@ -47,6 +53,10 @@ export async function simpanUser({
     { merge: true }
   );
 }
+
+/* =========================
+   PRODUCTS
+========================= */
 
 const productsRef = collection(db, "products");
 
@@ -162,4 +172,170 @@ export async function seedProdukDefault() {
   );
 
   await Promise.all(promises);
+}
+
+/* =========================
+   SHIFT
+========================= */
+
+const shiftDocRef = doc(db, "app_settings", "shift");
+const closingRequestsRef = collection(db, "closing_requests");
+
+export async function ambilShiftAktif() {
+  const snapshot = await getDoc(shiftDocRef);
+
+  if (!snapshot.exists()) {
+    return {
+      status: "NOT_STARTED",
+    };
+  }
+
+  return {
+    id: snapshot.id,
+    ...snapshot.data(),
+  };
+}
+
+export async function bukaShift({ ownerId, ownerName }) {
+  await setDoc(
+    shiftDocRef,
+    {
+      status: "OPEN",
+      openedById: ownerId,
+      openedByName: ownerName,
+      openedAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      lastAction: "OPEN_SHIFT",
+    },
+    { merge: true }
+  );
+}
+
+export async function tutupShift({ ownerId, ownerName }) {
+  await setDoc(
+    shiftDocRef,
+    {
+      status: "CLOSED",
+      closedById: ownerId,
+      closedByName: ownerName,
+      closedAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      lastAction: "CLOSE_SHIFT",
+    },
+    { merge: true }
+  );
+}
+
+export async function setShiftClosingRequested() {
+  await setDoc(
+    shiftDocRef,
+    {
+      status: "CLOSING_REQUESTED",
+      updatedAt: serverTimestamp(),
+      lastAction: "REQUEST_CLOSING",
+    },
+    { merge: true }
+  );
+}
+
+export async function resetShiftNotStarted() {
+  await setDoc(
+    shiftDocRef,
+    {
+      status: "NOT_STARTED",
+      updatedAt: serverTimestamp(),
+      lastAction: "RESET_SHIFT",
+    },
+    { merge: true }
+  );
+}
+
+/* =========================
+   CLOSING REQUESTS
+========================= */
+
+export async function ambilClosingRequests() {
+  const q = query(closingRequestsRef, orderBy("createdAt", "desc"));
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((item) => ({
+    id: item.id,
+    ...item.data(),
+  }));
+}
+
+export async function ambilClosingRequestPendingTerbaru() {
+  const q = query(
+    closingRequestsRef,
+    where("status", "==", "PENDING"),
+    orderBy("createdAt", "desc"),
+    limit(1)
+  );
+
+  const snapshot = await getDocs(q);
+
+  if (snapshot.empty) return null;
+
+  const item = snapshot.docs[0];
+  return {
+    id: item.id,
+    ...item.data(),
+  };
+}
+
+export async function requestClosing({
+  requestedById,
+  requestedByName,
+  note = "",
+}) {
+  await addDoc(closingRequestsRef, {
+    requestedById,
+    requestedByName,
+    note: note.trim(),
+    status: "PENDING",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+
+  await setShiftClosingRequested();
+}
+
+export async function approveClosingRequest(requestId, owner) {
+  const requestRef = doc(db, "closing_requests", requestId);
+
+  await updateDoc(requestRef, {
+    status: "APPROVED",
+    approvedById: owner.id,
+    approvedByName: owner.name,
+    approvedAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+
+  await tutupShift({
+    ownerId: owner.id,
+    ownerName: owner.name,
+  });
+}
+
+export async function rejectClosingRequest(requestId, owner, note = "") {
+  const requestRef = doc(db, "closing_requests", requestId);
+
+  await updateDoc(requestRef, {
+    status: "REJECTED",
+    rejectedById: owner.id,
+    rejectedByName: owner.name,
+    rejectedAt: serverTimestamp(),
+    rejectionNote: note.trim(),
+    updatedAt: serverTimestamp(),
+  });
+
+  await setDoc(
+    shiftDocRef,
+    {
+      status: "OPEN",
+      updatedAt: serverTimestamp(),
+      lastAction: "REJECT_CLOSING",
+    },
+    { merge: true }
+  );
 }

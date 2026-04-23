@@ -261,7 +261,7 @@ export default function HalamanProduk() {
   return (
     <AppLayout
       menu={menuOwner}
-      title="FAKKK LAHH OVERTHINKINGG"
+      title="Kelola Produk"
       namaUser={profil?.name || profil?.email}
       role="Owner"
       actions={
